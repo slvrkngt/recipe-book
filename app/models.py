@@ -34,7 +34,7 @@ class Recipe:
 
     def to_dict(self) -> dict:
         return {
-            "id": self.id,
+            "id": str(self.id),
             "title": self.title,
             "ingredients": self.ingredients,
             "instructions": self.instructions,
