@@ -1,9 +1,16 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from app.models import Recipe
 from app.repository import RecipeBook
 from pydantic import BaseModel
 
 app = FastAPI()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins = list,
+    allow_methods = ["*"],
+    allow_headers = ["*"]
+)
 
 class NewRecipe(BaseModel):
     title: str
