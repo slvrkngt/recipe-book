@@ -19,7 +19,7 @@ Available CLI actions: `ADD`, `LIST`, `GET`, `SEARCH`, `CLEAR`, `EXIT`.
 
 ## Roadmap
 - [x] CLI MVP in Python
-- [ ] REST API with FastAPI
+- [x] REST API with FastAPI
 - [ ] Website MVP
 
 
