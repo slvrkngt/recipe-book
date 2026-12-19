@@ -31,3 +31,23 @@ class Recipe:
         description += self.instructions
         description += '\n'
         return description
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "title": self.title,
+            "ingredients": self.ingredients,
+            "instructions": self.instructions,
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict):
+        title = data["title"]
+        ingredients = data["ingredients"]
+        instructions = data["instructions"]
+        if "id" in data.keys():
+            return Recipe(title, ingredients, instructions, data["id"])
+        else:
+            return Recipe(title, ingredients, instructions)
+
+
