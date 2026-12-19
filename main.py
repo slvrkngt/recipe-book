@@ -1,14 +1,14 @@
 from app.models import Recipe
 from app.repository import RecipeBook
 
-user_input = ""
-recipe_book = RecipeBook()
-
 if __name__ == "__main__":
+    user_input = ""
+    recipe_book = RecipeBook()
+
     while user_input != "exit":
-        menu = "Actions: ADD, CLEAR, LIST, GET, EXIT"
+        menu = "Actions: ADD, CLEAR, LIST, GET, SEARCH, EXIT"
         print(menu)
-        user_input = input("Choose action: ").lower()
+        user_input = input("Choose action: ").lower().strip()
 
         if user_input == "add":
             title = input("Enter title: ")
@@ -35,3 +35,11 @@ if __name__ == "__main__":
             index = input("Enter recipe index: ")
             recipe = recipe_book.get_recipe(index)
             print(recipe)
+
+        elif user_input == "search":
+            result = recipe_book.search_recipe(input("Enter recipe name: "))
+            if result:
+                for elem in result:
+                    print(f"{elem}")
+            else:
+                print("Recipe not found")

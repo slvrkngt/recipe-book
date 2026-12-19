@@ -25,3 +25,7 @@ class RecipeBook:
                 return self._recipes[int(index) - 1]
         except ValueError:
             return None
+
+    def search_recipe(self, query: str) -> list[Recipe]:
+        query = query.strip().lower()
+        return list(recipe for recipe in self._recipes if query in recipe.title.lower())
