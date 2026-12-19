@@ -31,6 +31,16 @@ class RecipeBook:
         except ValueError:
             return None
 
+    # getting a recipe with uuid
+    def get_by_id(self, recipe_id: str) -> Recipe | None:
+
+        for recipe in self._recipes:
+            if recipe.id == recipe_id:
+                return recipe
+
+        return None
+
+
     def search_recipe(self, query: str) -> list[Recipe]:
         query = query.strip().lower()
         return list(recipe for recipe in self._recipes if query in recipe.title.lower())
