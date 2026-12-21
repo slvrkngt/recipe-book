@@ -75,7 +75,22 @@ body {
     width: 100%;
     box-sizing: border-box;
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 1fr 4fr;
+}
+
+h1 {
+    font-weight: 800;
+    font-size: 40px;
+}
+
+h2 {
+    font-weight: 500;
+    font-size: 24px;
+}
+
+.pill {
+    height: 40px;
+    border-radius: 20px;
 }
 
 
@@ -89,9 +104,55 @@ side bar
     margin: 0;
 }
 
+.sidebar h1 {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/*
+navigation
+*/
 .sidebar nav {
     flex-grow: 1;
+    padding: 20px;
 }
+
+.sidebar nav ul {
+    display: grid;
+    gap: 20px;
+}
+
+.sidebar nav li {
+    background-color: var(--primary-color);
+}
+
+.sidebar nav li:hover {
+    background-color: var(--secondary-color);
+}
+
+/*
+links
+*/
+
+.sidebar nav a {
+    text-decoration: none;
+    color: var(--text-color-muted);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    height: 100%;
+}
+
+.sidebar nav a:hover {
+    color: var(--text-color);
+}
+
+.sidebar nav a i {
+    font-size: 20px;
+    margin: 0 10px;
+}
+
+
 
 /*
 main
@@ -107,13 +168,44 @@ search
 */
 .main .search {
     display: grid;
-    margin: 1em;
+    margin: 40px 20px;
     background-color: var(--primary-color);
+    grid-template-areas: "search";
+    place-items: end;
 }
 
 .main .search input {
+    grid-area: search;
     background: none;
     border: none;
+    padding: 10px 20px;
+    font-size: 20px;
+    color: var(--text-color);
+    width: 100%;
+
+}
+
+.main .search input:focus {
+    outline: none;
+    box-shadow: 0 0 4px 1px var(--primary-color);
+}
+
+.main .search input::placeholder {
+    font-family: "Kumbh Sans", Verdana, sans-serif;
+    color: var(--text-color-muted);
+    opacity: 0.5;
+    font-weight: 200;
+}
+
+.search i {
+    grid-area: search;
+    padding: 5px 10px;
+    font-size: 30px;
+    color: var(--text-color-muted);
+}
+
+input::-webkit-search-cancel-button {
+    display: none;
 }
 
 /*
